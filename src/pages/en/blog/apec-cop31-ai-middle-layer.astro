@@ -1,0 +1,110 @@
+---
+import Article from "../../../layouts/Article.astro";
+const tags = ["AI Governance & Policy", "AI & Organization", "Human-AI Fit"];
+const articleDate = '2026-11-22';
+---
+
+<Article
+  title="The Governance Layer Has Said Everything. The Shop Floor Still Needs a Pair of Hands"
+  description="The Governance Layer Has Said Everything. The Shop Floor Still Needs a Pair of Hands"
+  date={articleDate}
+  tags={tags}
+  lang="en"
+>
+  <section class="article-hero">
+    <div class="container" style="max-width:720px;">
+      <a href="/en/blog/" class="article-back">← Back to Blog</a>
+      <p class="section-label" style="color:var(--color-accent);">Blog · 2026-11-22</p>
+      <h1>The Governance Layer Has Said Everything. The Shop Floor Still Needs a Pair of Hands</h1>
+      <div class="article-meta">
+        <span>2026-11-22</span>
+        {tags.filter(Boolean).map(t => <span class="tag">{t}</span>)}
+      </div>
+    </div>
+  </section>
+  <div class="article-body">
+
+<p>In the third week of November, two places on earth were discussing AI at the same time.</p>
+<p>One was Antalya, Turkey. COP31 was due to close on 20 November, negotiations stalled, and countries were still arguing over fossil fuels and climate finance (UN News, 20 Nov 2026). Yet in a side event amid that deadlock, Turkey and the International Telecommunication Union released the Antalya AI Commitment, which by 16 November had drawn support from 80 countries and 271 pledges (UN News, 16 Nov 2026).</p>
+<p>The other was Shenzhen. On 17 November, one of the seven thematic sessions at the APEC CEO Summit was devoted to "building an open and inclusive AI innovation ecosystem" (China Economic Net, Phoenix News, 18 Nov 2026). Four months earlier, on 23 July, APEC digital and AI ministers had adopted the Chengdu Statement in Chengdu (Red Star News, 23 Jul 2026).</p>
+<p>And in that same week, I was doing field research at a manufacturing company in China. On the shop floor, a veteran worker was running his hand along the temperature-control curve, judging what activation temperature to set for this batch.</p>
+<p>Three places, one subject — but not on the same plane.</p>
+<hr />
+<h2 id="1-the-upper-layer-has-already-said-it-very-well">1. The upper layer has already said it very well</h2>
+<p>Start with the governance layer.</p>
+<p>APEC has been busy on AI in 2026. The Chengdu Statement — formally the 2026 APEC Digital and AI Ministerial Statement — is fairly specific: it calls for digital transformation of traditional industries and <strong>support for MSMEs in using lightweight digital tools to improve competitiveness</strong>; it also calls for raising individual digital literacy and public understanding of AI (Red Star News, 23 Jul 2026).</p>
+<p>The United Nations struck a more urgent note. In Antalya, ITU Deputy Secretary-General Tomas Lamanauskas gave a hard number: <strong>by 2030, the energy consumed by data centres powering AI is expected to double, while some technology companies' emissions have grown 50% in recent years</strong> (UN News, 16 Nov 2026).</p>
+<p>So he stressed that the real test of the Antalya Commitment lies not in signing but in delivery.</p>
+<p>All of this is correct. The problem is that all of it stops at the word "<strong>should</strong>."</p>
+<ul>
+<li>MSMEs should be able to afford AI;</li>
+<li>AI should not worsen the climate problem;</li>
+<li>the technology should reach developing countries.</li>
+</ul>
+<p><strong>Not one of these says: tomorrow morning at eight, a food-processing plant with 700 million yuan in annual revenue — what is step one.</strong></p>
+<hr />
+<h2 id="2-what-that-language-looks-like-on-a-shop-floor">2. What that language looks like on a shop floor</h2>
+<p>In November, at the invitation of a local government department, I spent several days doing fieldwork. Three companies were arranged: one discrete manufacturer, one process manufacturer, one hybrid (field observation).</p>
+<p>Their situations were completely different, and they were stuck at the same place.</p>
+<p><strong>The discrete manufacturer — small, focused, flexible.</strong> It does not lack technical vision; it lacks supply chain. When orders arrive, can its upstream keep up?</p>
+<p><strong>The process manufacturer — already at scale, moving toward globalisation.</strong> It is still filling in the basics: compliance, standards, local relationships.</p>
+<p><strong>The hybrid manufacturer — deep in a red ocean.</strong> This one is the most representative. It wants AI, but it is stuck on a very specific question:</p>
+<p>What AI can do is continuously collect and analyse process data to produce a <strong>more reasonable tolerance range</strong>; but the actual process parameters still have to be judged by the veteran workers' <strong>experience</strong>. That is the optimal human-machine division of labour. The other way around — letting AI set the process parameters directly — is the wrong path (field observation).</p>
+<p>Note the structure here: <strong>AI produces the boundary; the human produces the landing point.</strong></p>
+<p>Algorithms can calculate a tolerance range, but they do not know the moisture content of this batch of raw material, do not know what part was replaced on this machine last month, do not know how many times this particular worker has fallen into a pit over ten years. That knowledge is not in the data. It is in the hands.</p>
+<p>And what APEC calls "lightweight digital tools" refers to exactly this layer — not whether the model is expensive, but <strong>whether anyone can translate the model into specific actions on this production line</strong>.</p>
+<hr />
+<h2 id="3-the-open-source-illusion-cheap-to-acquire-not-cheap-to-use">3. The open-source illusion: cheap to acquire, not cheap to use</h2>
+<p>Here is an assumption that gets repeatedly overlooked.</p>
+<p><strong>"Open source = inclusive"</strong> is almost self-evident in the governance-layer conversation. This month alone there were multiple discussions around "openness" and "AI as a digital public good" within and beyond the UN system. The Digital Public Goods Alliance (DPGA) held its annual members' meeting in Paris in mid-November, with several agenda items on "attribution of AI systems and the barriers to implementing open AI standards" (Open Knowledge Foundation newsletter, 12 Nov 2026).</p>
+<p>Open source does lower the cost of access. No one denies that.</p>
+<p>But <strong>the cost of access and the threshold of use are two different things.</strong></p>
+<p>For a company that needs to upgrade a production line, the cost difference between getting an open-source model and buying a closed-source API is far smaller than another difference — <strong>whether anyone can connect it to my equipment</strong>.</p>
+<p>Open source solves "can I get it." It does not solve "how do I use it once I have it." The latter requires something extremely hard to scale: <strong>people who understand both the process and AI.</strong></p>
+<p>So I think "open-source inclusion" is an untested assumption. It reads "lowering the threshold" as "lowering the cost of acquisition," while the real threshold sits at the next gate. (This is a personal judgment, not a factual statement.)</p>
+<hr />
+<h2 id="4-who-is-that-pair-of-hands">4. Who is that pair of hands</h2>
+<p>Back to the opening question: if everything the upper layer says is right, why does it still not solve the problem on the shop floor?</p>
+<p>Because <strong>the governance layer is inherently general, and the shop floor is inherently specific.</strong></p>
+<ul>
+<li>The governance layer talks about "MSMEs"; the shop floor has one specific factory, with specific raw materials, specific equipment, a specific veteran worker;</li>
+<li>The governance layer talks about "AI for all"; the factory asks "for this job, which segment goes to the machine and which segment must stay with people."</li>
+</ul>
+<p>What is missing in between is <strong>translation</strong>.</p>
+<p>The entrepreneurs I met during the fieldwork asked most often not "which model should we use" but "<strong>for our line, where do we start</strong>."</p>
+<p>Models cannot answer that. Policies cannot answer that. The person who can is someone who sits down, walks through your three production lines, and can work out with you "this segment saves three people, that segment leave alone for now."</p>
+<p>Such people are extremely scarce in Chinese manufacturing today. And that scarcity cannot be solved by open source — you can open-source code, but you cannot open-source experience.</p>
+<hr />
+<h2 id="5-a-falsifiable-judgment">5. A falsifiable judgment</h2>
+<p>So my judgment is:</p>
+<blockquote>
+<p><strong>The bottleneck for AI adoption in Chinese manufacturing is not model capability, not the price of compute, and not policy. It is that middle layer of people — the ones who can translate general capability into specific operations. That layer is now close to empty, and it is precisely the hardest thing for AI to replace.</strong></p>
+</blockquote>
+<p>This judgment can be argued against, and I know where the arguments will come from:</p>
+<p><strong>Objection 1: models will keep getting stronger, strong enough that no translation is needed.</strong></p>
+<p>Possibly. But consider the hybrid manufacturer: even if the model were strong enough to calculate process parameters, <strong>it would still need to know the moisture content of this batch of raw material</strong>. That is not a question of model intelligence; it is a question of data being on site.</p>
+<p><strong>Objection 2: service providers should do this.</strong></p>
+<p>True. But service providers sell standardised products, and every factory's processes are different. Standardised products solve general problems; translation solves specific ones.</p>
+<p><strong>Objection 3: then train people inside the company.</strong></p>
+<p>That is the most reliable path. But training someone who understands both process and AI takes years, not months. And many companies' window is not that long.</p>
+<hr />
+<h2 id="6-closing">6. Closing</h2>
+<p>Back to that hall in Antalya.</p>
+<p>The ITU official said the real test of the Antalya Commitment lies in delivery, not in signing.</p>
+<p>The same holds for AI adoption.</p>
+<p><strong>Commitments can be signed batch after batch each year, but a pair of hands on a production line takes years to grow.</strong></p>
+<hr />
+<h2 id="references">References</h2>
+<ol type="1">
+<li>Red Star News. The Chengdu Statement adopted at the APEC Digital and AI Ministerial Meeting (in Chinese). 23 Jul 2026. <a href="https://news.qq.com/rain/a/20260723A0D1RT00">https://news.qq.com/rain/a/20260723A0D1RT00</a></li>
+<li>UN News. COP31 climate talks: political test as AI-related initiatives accelerate. 16 Nov 2026. <a href="https://news.un.org/zh/story/2026/11/1143209">https://news.un.org/zh/story/2026/11/1143209</a></li>
+<li>UN News. COP31 closing day: countries call for clear fossil fuel phase-out and stronger finance. 20 Nov 2026. <a href="https://news.un.org/zh/story/2026/11/1143235">https://news.un.org/zh/story/2026/11/1143235</a></li>
+<li>Open Knowledge Foundation. A shift in how knowledge is shared – OKFN Newsletter Oct/Nov 2026. 12 Nov 2026. <a href="https://blog.okfn.org/2026/11/12/a-shift-in-how-knowledge-is-shared-okfn-newsletter-oct-nov-2026/">https://blog.okfn.org/2026/11/12/a-shift-in-how-knowledge-is-shared-okfn-newsletter-oct-nov-2026/</a></li>
+<li>China Economic Net. APEC CEO Summit holds thematic sessions (in Chinese). 18 Nov 2026.</li>
+<li>Phoenix News. Painting a new picture of Asia-Pacific AI cooperation (in Chinese). 18 Nov 2026.</li>
+</ol>
+<hr />
+<p><em>Data note: the Chengdu Statement content is quoted via Red Star News (23 Jul 2026) coverage of the APEC Digital and AI Ministerial press conference. UN News and OKFN material is taken from institutional public pages. Field observations come from the author's site visits and are not independently verified; the "middle layer of people" judgment is the author's personal view.</em></p>
+
+  </div>
+</Article>
