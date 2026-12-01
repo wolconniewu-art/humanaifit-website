@@ -8,11 +8,10 @@ export interface Props {
 
 const { title, description, lang = 'zh-CN', path = '/' } = Astro.props;
 const isCn = lang.startsWith('zh');
-const alternateLang = isCn ? 'en' : 'zh-cn';
-const alternatePath = path === '/' 
-  ? (isCn ? '/en/' : '/') 
-  : (isCn ? `/en${path}` : path.replace('/en', ''));
-const canonicalBase = 'https://humanaifit.com';
+const SITE = Astro.site?.origin ?? 'https://www.humanaifit.com';
+const zhPath = isCn ? path : (path === '/' ? '/' : (path.replace(/^\/en(?=\/|$)/, '') || '/'));
+const enPath = isCn ? (path === '/' ? '/en/' : `/en${path}`) : path;
+const canonicalBase = SITE;
 import '../styles/global.css';
 ---
 
@@ -29,9 +28,9 @@ import '../styles/global.css';
   <link rel="canonical" href={`${canonicalBase}${path}`} />
 
   <!-- Alternate hreflang -->
-  <link rel="alternate" href={`${canonicalBase}${isCn ? '/' : '/en/'}`} hreflang="zh-CN" />
-  <link rel="alternate" href={`${canonicalBase}${isCn ? '/en/' : '/'}`} hreflang="en" />
-  <link rel="alternate" href={`${canonicalBase}/`} hreflang="x-default" />
+  <link rel="alternate" href={`${SITE}${zhPath}`} hreflang="zh-CN" />
+  <link rel="alternate" href={`${SITE}${enPath}`} hreflang="en" />
+  <link rel="alternate" href={`${SITE}${zhPath}`} hreflang="x-default" />
 
   <!-- Open Graph -->
   <meta property="og:title" content={`${title} | humanaifit`} />

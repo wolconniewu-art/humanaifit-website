@@ -222,3 +222,17 @@
 /en/blog/mothers_day_ai_china_2026/  /en/blog/  301
 /blog/waymo_ojai_2026/  /blog/  301
 /en/blog/waymo_ojai_2026/  /en/blog/  301
+
+# ==== 2026-12-01 SEO 修复：已删文章补 301（原为软 404 返回首页） ====
+/blog/anthropic_claude_teach_why_alignment_2026/  /blog/ai_agent_era/  301
+/en/blog/anthropic_claude_teach_why_alignment_2026/  /en/blog/ai_agent_era/  301
+/blog/20260512_anthropic_claude_teach_why_alignment/  /blog/ai_agent_era/  301
+/en/blog/20260512_anthropic_claude_teach_why_alignment/  /en/blog/ai_agent_era/  301
+/blog/HBR_augmentation_vs_automation/  /blog/ai_productivity_paradox/  301
+/en/blog/HBR_augmentation_vs_automation/  /en/blog/ai_productivity_paradox/  301
+/blog/china_eu_ev_price_floor_2026/  /blog/smart_cars_going_global/  301
+/en/blog/china_eu_ev_price_floor_2026/  /en/blog/smart_cars_going_global/  301
+/blog/embodied_ai_retail_manufacturing_2026/  /blog/embodied_intelligence/  301
+/en/blog/embodied_ai_retail_manufacturing_2026/  /en/blog/embodied_intelligence/  301
+/blog/human_competence_ai/  /blog/ai_irreplaceability_2026/  301
+/en/blog/human_competence_ai/  /en/blog/ai_irreplaceability_2026/  301

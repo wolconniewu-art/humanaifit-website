@@ -1,0 +1,47 @@
+---
+// 真 404 页：Astro 构建为 dist/404.html，Cloudflare Pages 以 404 状态返回
+export const prerender = true;
+---
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>页面不存在 — humanaifit</title>
+  <meta name="description" content="你访问的页面不存在，可能已合并或下线。" />
+  <meta name="robots" content="noindex, follow" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <style>
+    :root { --ink:#0F2B46; --gold:#C9A96E; --muted:#66707a; }
+    * { box-sizing: border-box; }
+    body {
+      margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+      font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;
+      background:linear-gradient(160deg,#f5f7fa 0%,#fff 45%,#eef1f5 100%); color:var(--ink);
+      padding:24px;
+    }
+    .box { max-width:560px; text-align:center; }
+    .code { font-size:64px; font-weight:800; letter-spacing:2px;
+      background:linear-gradient(135deg,var(--gold),#B8944C); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    h1 { font-size:24px; margin:8px 0 12px; }
+    p { color:var(--muted); line-height:1.8; margin:0 0 24px; font-size:15px; }
+    .links { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+    a.btn { display:inline-block; padding:10px 20px; border-radius:8px; text-decoration:none; font-size:15px;
+      background:var(--ink); color:#fff; }
+    a.btn.ghost { background:#fff; color:var(--ink); border:1px solid #d8dde3; }
+  </style>
+</head>
+<body>
+  <main class="box">
+    <div class="code">404</div>
+    <h1>这个页面走丢了</h1>
+    <p>你访问的地址可能已经合并、改名或下线。可以从下面重新开始。</p>
+    <div class="links">
+      <a class="btn" href="/">返回首页</a>
+      <a class="btn ghost" href="/blog/">看博客</a>
+      <a class="btn ghost" href="/en/">English</a>
+    </div>
+  </main>
+</body>
+</html>
