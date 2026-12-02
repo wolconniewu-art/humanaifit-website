@@ -1,0 +1,84 @@
+---
+import Article from '../../layouts/Article.astro';
+const tags = ["通讯", "人机契合", "AI素养"];
+const articleDate = '2026-12-02';
+---
+
+<Article
+  title="2026年11月通讯｜AI 帮得越多，判断越值钱"
+  description="一个判断、一个 20 分钟的家庭练习、一个想听你说的问题。2026 年 11 月通讯，十一月回顾。"
+  date={articleDate}
+  tags={tags}
+  lang="zh-CN"
+>
+  <section class="article-hero">
+    <div class="container" style="max-width:720px;">
+      <a href="/blog/" class="article-back">← 返回博客</a>
+      <p class="section-label" style="color:var(--color-accent);">通讯 · 十一月回顾</p>
+      <h1 style="font-size:2rem;line-height:1.35;">2026年11月通讯｜AI 帮得越多，判断越值钱</h1>
+      <div class="article-meta">
+        <span>2026-12-02</span>
+        {tags.filter(Boolean).map(t => <span class="tag">{t}</span>)}
+      </div>
+    </div>
+  </section>
+  <div class="article-body">
+
+<p>你好，</p>
+
+<p>从这封开始，我想把“订阅”改成一件更具体的事：不定期的一封信，不给你转发文章列表，只写三样东西——一个判断、一个能马上用的东西、一个想听你说的问题。最后附几条这个月的更新。</p>
+
+<h2>一、一个判断</h2>
+
+<p>2026 年，AI 从“演示”走进了“作业”和“工作流”。会用的人已经不缺工具，也不缺提示词。真正拉开差距的，是判断：</p>
+
+<ul>
+<li>什么时候不该用 AI；</li>
+<li>AI 给出的东西，哪一句需要核实；</li>
+<li>一件事里，哪一步必须由人来做。</li>
+</ul>
+
+<p>今年我见过最典型的一个场景：孩子用 AI 十分钟写完作文，家长很高兴；问“哪一句是你自己想的”，他答不上来。</p>
+
+<p>我们做 AI 素养诊断时，看得越来越清楚：得分高的，不是用得最多的人，而是能说清“这一步我为什么交给 AI、那一步我为什么自己做”的人。工具会越来越便宜，判断不会。</p>
+
+<h2>二、一个 20 分钟的家庭练习</h2>
+
+<p>年底，不用再列“明年要学什么”。找一张纸，一家三口各写三个时刻：</p>
+
+<ol>
+<li>今年 AI 帮了大忙的一次；</li>
+<li>被 AI 坑了一次——编错、看漏、越帮越忙；</li>
+<li>你主动决定不用 AI 的一次。</li>
+</ol>
+
+<p>每人念一条，不评价对错，只问一句：“当时你是怎么判断的？”</p>
+
+<p>这个练习不教工具，练的是元认知——孩子会第一次意识到，用 AI 的过程本身可以被观察、被讨论、被改进。比再报一个 AI 课有用。</p>
+
+<h2>三、一个想听你说的问题</h2>
+
+<p>回信告诉我一句话就行：</p>
+
+<blockquote>
+<p><strong>2027 年，你最想让孩子（或你自己）解决的一个 AI 问题是什么？</strong></p>
+</blockquote>
+
+<p>直接回这封邮件就行，我会读每一封。挑三个在下一封信里认真回答。</p>
+
+<h2>四、这个月我们做了什么</h2>
+
+<ul>
+<li>AI 素养诊断的报告，现在提交后直接在本页显示，不再让你等邮件；联系方式也可以填邮箱，不必非留微信号。</li>
+<li>新能源政策数据更新到 2026 年 11 月，184 条，覆盖 1986 年以来；中英双语，免费下载。</li>
+<li>45 篇文章都在站内，按人机契合、碳合规、全球化、AI 治理分了类。</li>
+</ul>
+
+<p>如果你不想继续收到，随时点下面的退订。留下来的，有值得写的东西时我再写信给你。</p>
+
+<p><strong>Connie</strong><br />
+connie@humanaifit.com<br />
+<a href="https://www.humanaifit.com">www.humanaifit.com</a></p>
+
+  </div>
+</Article>

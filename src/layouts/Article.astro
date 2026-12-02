@@ -29,9 +29,9 @@ const enExists = !!slug && fs.existsSync(`src/pages/en/blog/${slug}.astro`);
 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{title} | humanaifit 博客</title>
+  <title>{title} | humanaifit {isCn ? '博客' : 'Blog'}</title>
   <meta name="description" content={description} />
-  <meta property="og:title" content={`${title} | humanaifit 博客`} />
+  <meta property="og:title" content={`${title} | humanaifit ${isCn ? '博客' : 'Blog'}`} />
   <meta property="og:description" content={description} />
   <meta property="og:type" content="article" />
   <meta property="og:url" content={`https://www.humanaifit.com${path}`} />
