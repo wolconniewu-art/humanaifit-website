@@ -117,8 +117,8 @@ export async function onRequest(context) {
     const isDiagnosis = !!(result && (result.type || result.typeLabel));
     const srcLabel = SOURCE_LABELS[source] || SOURCE_LABELS.default;
 
-    // 必填校验：诊断需contact，通用需email或contact
-    if (isDiagnosis && !contact) {
+    // 必填校验：诊断需联系邮箱或contact，通用需email或contact
+    if (isDiagnosis && !contact && !email) {
       return new Response(JSON.stringify({ error: '联系方式不能为空' }), {
         status: 400, headers: { 'Content-Type': 'application/json' },
       });
@@ -140,7 +140,8 @@ export async function onRequest(context) {
           { tag: 'div', text: { tag: 'lark_md', content: `**📱 来源：**${srcLabel}` } },
           { tag: 'div', text: { tag: 'lark_md', content: `**👶 孩子昵称：**${nickname || '未填写'}` } },
           { tag: 'div', text: { tag: 'lark_md', content: `**🙋 家长称呼：**${name || '未填写'}` } },
-          { tag: 'div', text: { tag: 'lark_md', content: `**📞 联系方式：**${contact || '未填写'}` } },
+          ...(email ? [{ tag: 'div', text: { tag: 'lark_md', content: `**✉️ 邮箱：**${email}` } }] : []),
+          ...(contact ? [{ tag: 'div', text: { tag: 'lark_md', content: `**📞 微信/手机：**${contact}` } }] : []),
           { tag: 'div', text: { tag: 'lark_md', content: `**🏷️ 诊断类型：**${resultLabel}` } },
           ...(result?.pct ? [{
             tag: 'div', text: { tag: 'lark_md',

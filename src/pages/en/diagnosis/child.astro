@@ -377,8 +377,8 @@
     <h2>📋 View Full Diagnosis</h2>
     <p>Submit to see the full report on this page — learning suggestions and age-appropriate tools.</p>
     <input type="text" id="leadName" placeholder="Your name (optional)" />
-    <input type="text" id="leadContact" placeholder="WeChat ID / Phone (required)" />
-    <p style="font-size:11px;color:#999;margin:-4px 0 12px;">The report is shown on this page. You can also download the Chinese edition of the 2025 Global AI Education Policy Compilation as a PDF.</p>
+    <input type="text" id="leadContact" placeholder="Email / WeChat ID / Phone (required)" />
+    <p style="font-size:11px;color:#999;margin:-4px 0 12px;">Email is easiest; WeChat ID or phone works too. The report is shown on this page, and the Chinese edition of the 2025 policy compilation is available as a PDF.</p>
     <p style="font-size:12px;color:#888;margin:6px 0;">We respect your privacy and will not share your or your child's information with any third party. Read our <a href="https://www.humanaifit.com/en/blog/privacy_policy_2026/" target="_blank" style="color:#1a73e8;text-decoration:underline;">Privacy Policy</a>.</p>
         <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:#666;margin:8px 0;cursor:pointer;white-space:nowrap;">
           <input type="checkbox" id="privacyAgree" style="width:16px;height:16px;flex-shrink:0;" />
@@ -1214,12 +1214,20 @@ function closeLead() {
 
 function submitLead() {
   const name = document.getElementById('leadName').value.trim();
-  const contact = document.getElementById('leadContact').value.trim();
+  const raw = document.getElementById('leadContact').value.trim();
+  const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  const isEmail = raw.includes('@');
   
-  if (!contact) {
-    alert('Please enter your WeChat ID or phone number to receive the diagnosis report');
+  if (!raw) {
+    alert('Please enter your email, WeChat ID, or phone number');
     return;
   }
+  if (isEmail && !emailRe.test(raw)) {
+    alert('That email address looks incomplete. Please check it.');
+    return;
+  }
+  const contact = isEmail ? '' : raw;
+  const email = isEmail ? raw : '';
   
   const privacyCheck = document.getElementById('privacyAgree');
   if (!privacyCheck || !privacyCheck.checked) {
@@ -1230,7 +1238,7 @@ function submitLead() {
   // Store locally
   try {
     const leads = JSON.parse(localStorage.getItem('diagnosis_leads') || '[]');
-    leads.push({ name, contact, result, timestamp: new Date().toISOString() });
+    leads.push({ name, contact: raw, result, timestamp: new Date().toISOString() });
     localStorage.setItem('diagnosis_leads', JSON.stringify(leads));
   } catch(e) {}
 
@@ -1242,6 +1250,7 @@ function submitLead() {
       nickname: childNickname || 'Default',
       name: name,
       contact: contact,
+      email: email,
       result: result ? {
         type: result.mainType,
         typeLabel: TYPE_LABELS_EN[result.mainType],

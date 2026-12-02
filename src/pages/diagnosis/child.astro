@@ -377,8 +377,8 @@
     <h2>📋 查看完整诊断结果</h2>
     <p>提交后立即在本页显示完整报告（含学习建议+适龄工具推荐）</p>
     <input type="text" id="leadName" placeholder="您的姓名（可选）" />
-    <input type="text" id="leadContact" placeholder="微信号/手机号（必填）" />
-    <p style="font-size:11px;color:#999;margin:-4px 0 12px;">报告直接显示在本页；另可下载《2025全球AI教育政策汇编》PDF</p>
+    <input type="text" id="leadContact" placeholder="邮箱 / 微信号 / 手机号（必填）" />
+    <p style="font-size:11px;color:#999;margin:-4px 0 12px;">留邮箱更方便；也可以留微信或手机号。报告直接显示在本页，另可下载《2025全球AI教育政策汇编》PDF。</p>
     <p style="font-size:12px;color:#888;margin:6px 0;">我们尊重您的隐私，不会向第三方分享您或孩子的信息。查看我们的<a href="https://www.humanaifit.com/en/blog/privacy_policy_2026/" target="_blank" style="color:#1a73e8;text-decoration:underline;">隐私政策</a>.</p>
         <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:#666;margin:8px 0;cursor:pointer;white-space:nowrap;">
           <input type="checkbox" id="privacyAgree" style="width:16px;height:16px;flex-shrink:0;" />
@@ -1217,12 +1217,20 @@ function closeLead() {
 
 function submitLead() {
   const name = document.getElementById('leadName').value.trim();
-  const contact = document.getElementById('leadContact').value.trim();
+  const raw = document.getElementById('leadContact').value.trim();
+  const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  const isEmail = raw.includes('@');
   
-  if (!contact) {
-    alert('请输入微信号或手机号以获取诊断报告');
+  if (!raw) {
+    alert('请填写邮箱、微信号或手机号');
     return;
   }
+  if (isEmail && !emailRe.test(raw)) {
+    alert('邮箱格式好像不对，请检查一下');
+    return;
+  }
+  const contact = isEmail ? '' : raw;
+  const email = isEmail ? raw : '';
   
   const privacyCheck = document.getElementById('privacyAgree');
   if (!privacyCheck || !privacyCheck.checked) {
@@ -1233,7 +1241,7 @@ function submitLead() {
   // Store locally
   try {
     const leads = JSON.parse(localStorage.getItem('diagnosis_leads') || '[]');
-    leads.push({ name, contact, result, timestamp: new Date().toISOString() });
+    leads.push({ name, contact: raw, result, timestamp: new Date().toISOString() });
     localStorage.setItem('diagnosis_leads', JSON.stringify(leads));
   } catch(e) {}
 
@@ -1245,6 +1253,7 @@ function submitLead() {
       nickname: childNickname || 'Default',
       name: name,
       contact: contact,
+      email: email,
       result: result ? {
         type: result.mainType,
         typeLabel: TYPE_LABELS_ZH[result.mainType],
