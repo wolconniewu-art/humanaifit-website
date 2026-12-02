@@ -83,16 +83,32 @@ export async function onRequest(context) {
 
     // ---- 页脚订阅 → Buttondown 真实邮件群发（非阻断）----
     let newsletterStatus = null;
+    let newsletterCode = null;
     if (source === 'subscribe' && email) {
       const bdKey = context.env.BUTTONDOWN_API_KEY;
       if (bdKey) {
         try {
           const bdResp = await subscribeToButtondown(email, bdKey);
-          newsletterStatus = bdResp.ok ? '已加入邮件通知列表' : `失败(${bdResp.status})`;
+          if (bdResp.ok) {
+            newsletterCode = 'subscribed';
+            newsletterStatus = '已加入邮件通知列表';
+          } else {
+            let detail = '';
+            try { detail = await bdResp.text(); } catch (e) {}
+            if (bdResp.status === 409 || /already|exists|subscribed/i.test(detail)) {
+              newsletterCode = 'already_subscribed';
+              newsletterStatus = '已在邮件通知列表中';
+            } else {
+              newsletterCode = 'failed';
+              newsletterStatus = `失败(${bdResp.status})`;
+            }
+          }
         } catch (e) {
+          newsletterCode = 'failed';
           newsletterStatus = `失败(${e.message})`;
         }
       } else {
+        newsletterCode = 'not_configured';
         newsletterStatus = '未配置(BUTTONDOWN_API_KEY)';
       }
     }
@@ -157,8 +173,10 @@ export async function onRequest(context) {
     const token = await getTenantToken(appId, appSecret);
     const resultData = await sendMessage(token, card, chatId);
 
+    const ok = resultData.code === 0;
     return new Response(JSON.stringify({
-      success: resultData.code === 0, code: resultData.code, msg: resultData.msg,
+      success: ok, code: resultData.code, msg: resultData.msg,
+      ...(newsletterCode ? { newsletter: newsletterCode, newsletter_detail: newsletterStatus } : {}),
     }), { status: 200, headers: { 'Content-Type': 'application/json' } });
   } catch (err) {
     return new Response(JSON.stringify({ error: 'Internal error', detail: err.message }), {

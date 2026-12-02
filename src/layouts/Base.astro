@@ -242,10 +242,25 @@ import '../styles/global.css';
           body: JSON.stringify({ email: email, intent: '订阅内容', source: 'subscribe', note: 'Footer 订阅新文通知' })
         });
         var data = await res.json();
-        if (data && data.success === false) throw new Error(data.error || 'failed');
-        msg.style.color = '#2e7d32';
-        msg.textContent = document.documentElement.lang === 'en' ? '✅ Subscribed. New posts will reach you.' : '✅ 已订阅，有新文章会通知你。';
-        f.reset();
+        var nl = data && data.newsletter;
+        if (nl === 'subscribed' || nl === 'already_subscribed') {
+          msg.style.color = '#2e7d32';
+          msg.textContent = nl === 'already_subscribed'
+            ? (document.documentElement.lang === 'en' ? '✅ You are already subscribed.' : '✅ 你已在订阅名单中。')
+            : (document.documentElement.lang === 'en' ? '✅ Subscribed. New posts will reach you.' : '✅ 已订阅，有新文章会通知你。');
+          f.reset();
+        } else if (nl === 'not_configured' || nl === 'failed') {
+          msg.style.color = '#c62828';
+          msg.textContent = document.documentElement.lang === 'en'
+            ? 'Subscription is temporarily unavailable. Please email connie@humanaifit.com.'
+            : '订阅暂不可用，请邮件联系 connie@humanaifit.com。';
+        } else if (data && data.success === false) {
+          throw new Error(data.error || 'failed');
+        } else {
+          msg.style.color = '#2e7d32';
+          msg.textContent = document.documentElement.lang === 'en' ? '✅ Subscribed. New posts will reach you.' : '✅ 已订阅，有新文章会通知你。';
+          f.reset();
+        }
       } catch (err) {
         msg.style.color = '#c62828';
         msg.textContent = document.documentElement.lang === 'en' ? 'Failed, try again.' : '提交失败，请稍后再试。';
