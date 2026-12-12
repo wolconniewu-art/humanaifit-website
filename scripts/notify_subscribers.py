@@ -45,13 +45,32 @@ def api(path, key, payload=None, method="GET"):
         return e.code, e.read().decode("utf-8", "ignore")
 
 
+def find_existing(key, subject):
+    """Return an existing sent/scheduled email with the same subject, if any."""
+    for page in range(1, 4):
+        status, data = api(f"/emails?page={page}", key)
+        if status != 200 or not isinstance(data, dict):
+            break
+        results = data.get("results", [])
+        if not results:
+            break
+        for e in results:
+            if (e.get("subject") or "") == subject and e.get("status") in (
+                "sent", "scheduled", "sending", "queued"
+            ):
+                return e
+    return None
+
+
 def main():
-    if len(sys.argv) < 4:
-        print("用法: notify_subscribers.py <slug> <标题中文> <标题英文> [中文URL] [英文URL]")
+    force = "--force" in sys.argv
+    args = [a for a in sys.argv[1:] if a != "--force"]
+    if len(args) < 3:
+        print("用法: notify_subscribers.py <slug> <标题中文> <标题英文> [中文URL] [英文URL] [--force]")
         sys.exit(1)
-    slug, tz, te = sys.argv[1], sys.argv[2], sys.argv[3]
-    uz = sys.argv[4] if len(sys.argv) > 4 else f"https://www.humanaifit.com/blog/{slug}/"
-    ue = sys.argv[5] if len(sys.argv) > 5 else f"https://www.humanaifit.com/en/blog/{slug}/"
+    slug, tz, te = args[0], args[1], args[2]
+    uz = args[3] if len(args) > 3 else f"https://www.humanaifit.com/blog/{slug}/"
+    ue = args[4] if len(args) > 4 else f"https://www.humanaifit.com/en/blog/{slug}/"
 
     key = get_key()
     if not key:
@@ -67,6 +86,14 @@ def main():
         f"🌐 English：{ue}\n\n"
         f"—— humanAIfit（彼恳企业管理咨询）"
     )
+
+    existing = find_existing(key, subject)
+    if existing and not force:
+        print(
+            f"⏭️  已存在同主题通知（status={existing.get('status')}, "
+            f"id={existing.get('id')}），跳过重复发送；如需重发加 --force"
+        )
+        return
 
     s1, created = api("/emails", key, {"subject": subject, "body": body}, method="POST")
     if s1 not in (200, 201):

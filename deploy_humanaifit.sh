@@ -174,12 +174,32 @@ fi
 
 echo ""
 echo "=========================================="
-echo "  部署完成！访问 https://www.humanaifit.com 查看"
+echo "  站点部署完成；正在核对发布完成门槛..."
 echo "=========================================="
 
 # ---- Step 5: 向订阅者发送新文章通知（仅发布新文章时）----
 if [ -n "${PUBLISH_SLUG:-}" ] && [ -n "${PUBLISH_TITLE_ZH:-}" ]; then
   echo ""
   echo "Step 5: 向订阅者发送新文章通知..."
-  python3 scripts/notify_subscribers.py "$PUBLISH_SLUG" "$PUBLISH_TITLE_ZH" "${PUBLISH_TITLE_EN:-}" || echo "   ⚠️ 通知发送失败（非阻断，不影响部署结果）"
+  python3 scripts/notify_subscribers.py "$PUBLISH_SLUG" "$PUBLISH_TITLE_ZH" "${PUBLISH_TITLE_EN:-}" || echo "   ⚠️ 通知发送失败（非阻断，但 Step 6 门槛会拦住）"
+fi
+
+# ---- Step 6: 发布完成门槛（页面 + 通知 + 清单）----
+if [ -n "${PUBLISH_SLUG:-}" ]; then
+  echo ""
+  echo "Step 6: 发布完成门槛..."
+  if ! python3 scripts/post_publish_gate.py "$PUBLISH_SLUG" \
+      --title-zh "${PUBLISH_TITLE_ZH:-}" \
+      --title-en "${PUBLISH_TITLE_EN:-}"; then
+    echo ""
+    echo "=========================================="
+    echo "  ❌ 发布未完成：站点已部署，但门槛未通过"
+    echo "  修复后只重跑门槛，不要重复部署："
+    echo "  python3 scripts/post_publish_gate.py $PUBLISH_SLUG"
+    echo "=========================================="
+    exit 3
+  fi
+else
+  echo ""
+  echo "Step 6: 站点更新模式，跳过文章发布门槛"
 fi
