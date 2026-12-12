@@ -114,11 +114,25 @@ if [ ! -f "$EN_ASTRO" ]; then
   exit 1
 fi
 
-# 从 .astro 文件读取标题用于摘要
-TITLE_ZH=$(head -5 "$ZH_ASTRO" | grep -oP '(?<=title: ")[^"]+')
-TITLE_EN=$(head -5 "$EN_ASTRO" | grep -oP '(?<=title: ")[^"]+')
+# 从 .astro 文件读取标题（兼容 title="..." 与 title: "..."）
+TITLE_ZH=$(grep -m1 -oP '\btitle\s*=\s*"\K[^"]+' "$ZH_ASTRO" || true)
+if [ -z "$TITLE_ZH" ]; then
+  TITLE_ZH=$(grep -m1 -oP '\btitle\s*:\s*"\K[^"]+' "$ZH_ASTRO" || true)
+fi
+TITLE_EN=$(grep -m1 -oP '\btitle\s*=\s*"\K[^"]+' "$EN_ASTRO" || true)
+if [ -z "$TITLE_EN" ]; then
+  TITLE_EN=$(grep -m1 -oP '\btitle\s*:\s*"\K[^"]+' "$EN_ASTRO" || true)
+fi
 echo "  中文: $TITLE_ZH"
 echo "  英文: $TITLE_EN"
+if [ -z "$TITLE_ZH" ] || [ -z "$TITLE_EN" ]; then
+  echo "  ⚠️ 标题读取不完整，本次将跳过订阅者通知"
+else
+  # 供 deploy_humanaifit.sh 部署后向订阅者发送新文章通知
+  export PUBLISH_SLUG="$SLUG"
+  export PUBLISH_TITLE_ZH="$TITLE_ZH"
+  export PUBLISH_TITLE_EN="$TITLE_EN"
+fi
 echo "  ✅ 文件完整"
 
 # 验证 blog.astro 已注册
