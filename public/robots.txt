@@ -1,3 +1,64 @@
+# humanaifit.com robots.txt
+# 原则：搜索引擎全部放行（含中文搜索引擎）；只拦纯 AI 训练爬虫，保留检索/引用
+
 User-agent: *
+Content-Signal: search=yes, ai-train=no, use=reference
 Allow: /
-Sitemap: https://humanaifit.com/sitemap-index.xml
+
+# ---- 搜索引擎：显式放行 ----
+User-agent: Baiduspider
+Allow: /
+
+User-agent: PetalBot
+Allow: /
+
+User-agent: Sogou web spider
+Allow: /
+
+User-agent: 360Spider
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+# ---- 纯 AI 训练爬虫：禁止 ----
+User-agent: GPTBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: Amazonbot
+Disallow: /
+
+User-agent: Applebot-Extended
+Disallow: /
+
+User-agent: meta-externalagent
+Disallow: /
+
+User-agent: Diffbot
+Disallow: /
+
+User-agent: cohere-ai
+Disallow: /
+
+User-agent: MistralAI-Training
+Disallow: /
+
+Sitemap: https://www.humanaifit.com/sitemap-index.xml
