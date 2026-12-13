@@ -246,3 +246,6 @@
 /en/blog/ai_art_machine_feelings/  /en/blog/ai_cognition_question/  301
 /blog/ai_child_creativity_tools/  /blog/ai_parenting_2026/  301
 /en/blog/ai_child_creativity_tools/  /en/blog/ai_parenting_2026/  301
+
+# 百度站长文件验证：避免 Pages 去掉 .html 造成的 308，直接返回 200
+/baidu_verify_codeva-zhEGRcY6ZM.html  /baidu_verify_codeva-zhEGRcY6ZM  200
