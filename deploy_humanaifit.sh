@@ -125,7 +125,7 @@ if [ $DEPLOY_EXIT_CODE -ne 0 ]; then
 fi
 
 # 提取部署 URL
-DEPLOY_URL=$(echo "$DEPLOY_OUTPUT" | grep -oP 'https://[a-z0-9-]+\.pages\.dev' | head -1)
+DEPLOY_URL=$(echo "$DEPLOY_OUTPUT" | grep -oP 'https://[a-z0-9-]+(\.[a-z0-9-]+)*\.pages\.dev' | head -1 || true)
 echo "   ✅ Wrangler 部署成功"
 [ -n "$DEPLOY_URL" ] && echo "   临时域名: $DEPLOY_URL"
 
