@@ -1,0 +1,135 @@
+---
+import Article from "../../../layouts/Article.astro";
+const tags = ["AI & Organization", "Human-AI Fit", "Frontier Tech", "Annual Ranking"];
+const articleDate = '2026-12-14';
+---
+
+<Article
+  title="The 2027 Organizational AI Competitiveness Ranking"
+  description="Combining PwC's 29th Global CEO Survey, the WEF Future of Jobs Report 2027, and six McKinsey C-suite compendiums, this ranking identifies the ten AI capabilities organizations most need to build in…"
+  date={articleDate}
+  tags={tags}
+  lang="en"
+>
+  <section class="article-hero">
+    <div class="container" style="max-width:720px;">
+      <a href="/en/blog/" class="article-back">← Back to Blog</a>
+      <p class="section-label" style="color:var(--color-accent);">Blog · 2026-12-14</p>
+      <h1 style="font-size:min(1.35rem,calc((100vw - 2.4rem)/50));line-height:1.3;white-space:nowrap;overflow:visible;text-overflow:clip;">The 2027 Organizational AI Competitiveness Ranking</h1>
+      <div class="article-meta">
+        <span>2026-12-14</span>
+        {tags.filter(Boolean).map(t => <span class="tag">{t}</span>)}
+      </div>
+    </div>
+  </section>
+  <div class="article-body">
+
+<p>Over the past year, there have been many AI rankings: model leaderboards, benchmark tables, scoreboards. They answer one question: which model is stronger.</p>
+<p>The question organizations actually need to answer is different: <strong>What gives my organization the ability to turn AI into growth capability?</strong></p>
+<p>We put three sets of reports from late 2026 side by side:</p>
+<ul>
+<li>PwC's 29th Global CEO Survey: 4,454 CEOs across 95 countries and territories;</li>
+<li>the World Economic Forum's <em>Future of Jobs Report 2027</em>: more than 1,500 employers across 28 industries and 55 economies, representing over 24 million workers, with an outlook to 2027–2032;</li>
+<li>McKinsey's six C-suite compendiums: CEO, CHRO, CFO, CTO/CIO, COO, and CMO lenses.</li>
+</ul>
+<p>From them we built an "annual observation ranking." It is not an official ranking. It is an action order based on three criteria: <strong>evidence density</strong> (how many reports independently point to it), <strong>cross-role consensus</strong> (whether it appears on multiple C-suite agendas), and <strong>urgency</strong> (the gap between today's state and what is needed).</p>
+<h2 id="the-2027-ai-competitiveness-ranking">The 2027 AI Competitiveness Ranking</h2>
+<table>
+<thead>
+<tr>
+<th>Rank</th>
+<th>Capability</th>
+<th>Evidence in the reports</th>
+<th>2027 action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>AI literacy</strong></td>
+<td>WEF ranks AI literacy first among core skills for 2027; 82% of employers expect its use to increase by 2032</td>
+<td>Make AI literacy an all-staff baseline, not a technical-team program</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Analytical thinking and judgment</strong></td>
+<td>Seven of WEF's top ten core skills for 2027 are non-technical, including analytical thinking</td>
+<td>Train people to ask the right questions and judge answers, not just operate tools</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Resilience and adaptability</strong></td>
+<td>WEF includes resilience and flexibility among core skills; 40% of core skills will change within five years</td>
+<td>Break roles into capability blocks and let people reassemble around tasks</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Leadership and contextual judgment</strong></td>
+<td>McKinsey CHRO/CEO compendiums: AI cannot set aspirations, make tough trade-offs, build trust, or hold people accountable</td>
+<td>Move leaders from giving commands to giving context and making judgment calls</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Strategic reinvention and capital reallocation</strong></td>
+<td>PwC: more than 40% of CEOs say their companies have entered new sectors in the past five years; McKinsey CFO compendium: the shuffle rate accelerated in more than 60% of industries, with a median increase of 11%</td>
+<td>Put AI investment and portfolio shifts on the same capital table</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Data and technology architecture</strong></td>
+<td>McKinsey CTO compendium's "AI transformation manifesto" lists data, technology, and operating model as core capabilities; McKinsey finds 94% of businesses have yet to create meaningful value from AI</td>
+<td>Fix data and architecture before scaling agents</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Process and operating-model redesign</strong></td>
+<td>McKinsey COO compendium: geopolitical volatility and agentic AI are rewriting supply chains, procurement, and capital projects</td>
+<td>Redraw processes instead of automating old ones</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Customer insight and personalization</strong></td>
+<td>McKinsey CMO compendium's five pillars: insights, creativity, personalization, agentic commerce, and orchestration; about one in seven companies outperformed the market over the past five years</td>
+<td>Move from campaigns to a continuous growth system</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Trust and cyber resilience</strong></td>
+<td>PwC: 31% of CEOs say their companies are highly or extremely exposed to cyber risk in the year ahead (24% last year); 66% have encountered stakeholder trust concerns in at least one area over the past year</td>
+<td>Put trust, cybersecurity, and AI governance on one risk table</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>Learning and reskilling</strong></td>
+<td>WEF: by 2032, 64 of every 100 workers will need training; 31 can be upskilled on the job, 19 need reskilling and redeployment, and 14 are unlikely to receive relevant training</td>
+<td>Turn the "training budget" into a "capability transition budget" and measure redeployment success</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Note: This is neither a corporate ranking nor a model ranking. It is the ten capabilities organizations most need to build in 2027. Weights differ by industry; the order is a cross-industry average, not every company's answer.</p>
+</blockquote>
+<h2 id="six-c-suite-lenses-one-shared-agenda">Six C-suite lenses, one shared agenda</h2>
+<p><strong>CEO: AI is not a technology project; it is a growth project.</strong> In PwC's survey, 30% of CEOs say AI increased revenue and 26% say it lowered costs, but 56% report neither; only 12% see both revenue and cost improvement. McKinsey's observation is more direct: 94% of businesses have yet to create meaningful value from AI. The problem is not the model; it is how to turn technology into organizational capability.</p>
+<p><strong>CHRO: the scarcest people are not prompt writers; they are people who can judge, lead, and learn.</strong> WEF expects 40% of core skills to change within five years. McKinsey says AI still cannot do the hardest parts of leadership: setting aspirations, making trade-offs, building trust, and holding people accountable. The CHRO agenda for 2027 should be AI literacy, leadership, and redeployment paths—not more courses.</p>
+<p><strong>CFO: competitive advantage has a shorter shelf life.</strong> McKinsey's CFO compendium uses the "shuffle rate" to measure how fast industry leaders and laggards change positions: more than 60% of industries are accelerating, with a median increase of 11%. That means capital allocation cannot look only at current returns; it must also ask whether capabilities are depreciating. AI budgets belong with portfolio and exit decisions.</p>
+<p><strong>CTO: fix the foundation before talking about agents.</strong> McKinsey's CTO compendium lists six capabilities—strategic road map, talent, operating model, technology, data, and adoption and scaling—and lays out "12 themes." If data is disconnected, architecture is unchanged, and accountability is unclear, agents will only run old problems faster.</p>
+<p><strong>COO: operating advantage comes from redrawing processes.</strong> McKinsey's COO compendium puts geopolitical volatility, supply-chain restructuring, and agentic AI on the same operating table. For the COO, AI's value is not "fewer people"; it is reallocating resources faster amid volatility.</p>
+<p><strong>CMO: growth moves from projects to systems.</strong> McKinsey's CMO compendium breaks the future of marketing into five pillars: insights, creativity, personalization, agentic commerce, and orchestration. It also notes that only about one in seven companies outperformed the market over the past five years. The CMO's challenge is not producing more content; it is connecting content, data, channels, and sales into a continuous growth loop.</p>
+<h2 id="one-contrast-ai-capability-is-rising-financial-impact-is-not">One contrast: AI capability is rising, financial impact is not</h2>
+<p>WEF projects that by 2032 five macrotrends will create about 217 million jobs and displace about 128 million, a net gain of about 89 million. AI itself is expected to be both the largest creator and the largest displacer of jobs, with a net effect of about +0.4 million jobs. The numbers are large, but the net gain is small—the real change is <strong>structure</strong>, not the total.</p>
+<p>This is consistent with PwC's finding: AI investment is rising, but more than half of CEOs have yet to see a financial return. What organizations lack is not tools; it is the human capability to turn tools into value.</p>
+<h2 id="conclusion-not-to-compete-with-ai-but-to-compete-with-ai">Conclusion: Not to compete with AI. But to compete, with AI.</h2>
+<p>This ranking has one conclusion:</p>
+<p><strong>The real competitiveness of organizations and individuals does not come from AI itself; it comes from the collaborative growth of human intelligence and artificial intelligence. Every day, we are validating this statement.</strong></p>
+<p>In 2027, the question worth watching is not "which model comes first," but "which capabilities my organization builds first." The ranking will change; the order will change. The direction of human-AI collaboration will not.</p>
+<hr />
+<h2 id="references">References</h2>
+<ol type="1">
+<li>PwC, <em>PwC's 29th Global CEO Survey: Leading through uncertainty in the age of AI</em> (2026; 4,454 CEOs across 95 countries and territories).</li>
+<li>World Economic Forum, <em>Future of Jobs Report 2027</em> (December 2026; more than 1,500 employers across 28 industries and 55 economies, representing over 24 million workers; outlook 2027–2032).</li>
+<li>McKinsey &amp; Company, C-suite compendiums (December 2026): <em>For CEOs</em>, <em>For CHROs</em>, <em>For CFOs</em>, <em>For CTOs and CIOs</em>, <em>For COOs</em>, <em>For CMOs</em>. The "94% have yet to create meaningful value," "shuffle rate," "12 themes," "five pillars," and "about one in seven outperformed the market" figures all come from this set.</li>
+</ol>
+
+  </div>
+</Article>

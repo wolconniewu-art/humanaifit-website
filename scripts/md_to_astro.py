@@ -122,10 +122,10 @@ def main():
 
     tags_js = '[' + ', '.join('"%s"' % t.replace('"', '\\"') for t in tags) + ']'
 
-    # description: first paragraph after 摘要/Abstract
-    desc = ''
+    # description: frontmatter description first; fallback to 摘要/Abstract
+    desc = fm.get('description', '').strip('"').strip("'")
     dm = re.search(r'##\s*(摘要|Abstract)\s*\n+(.+?)\n', body_md, re.S)
-    if dm:
+    if not desc and dm:
         desc = re.sub(r'\s+', ' ', dm.group(2)).strip()
     if not desc:
         desc = title

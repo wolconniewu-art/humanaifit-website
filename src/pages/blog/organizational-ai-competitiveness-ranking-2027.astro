@@ -1,0 +1,135 @@
+---
+import Article from "../../layouts/Article.astro";
+const tags = ["AI与组织", "人机契合", "前沿科技", "年度榜单"];
+const articleDate = '2026-12-14';
+---
+
+<Article
+  title="2027年度组织AI竞争力榜单"
+  description="把 PwC 第 29 次全球 CEO 调查、WEF《2027 未来就业报告》与 McKinsey 六本 C-suite 汇编放在一起，排出 2027 年组织最该补的十项 AI 能力。榜单不是模型排名，而是行动顺序。"
+  date={articleDate}
+  tags={tags}
+  lang="zh"
+>
+  <section class="article-hero">
+    <div class="container" style="max-width:720px;">
+      <a href="/blog/" class="article-back">← 返回博客</a>
+      <p class="section-label" style="color:var(--color-accent);">博客 · 2026-12-14</p>
+      <h1 style="font-size:min(1.35rem,calc((100vw - 2.4rem)/15));line-height:1.3;white-space:nowrap;overflow:visible;text-overflow:clip;">2027年度组织AI竞争力榜单</h1>
+      <div class="article-meta">
+        <span>2026-12-14</span>
+        {tags.filter(Boolean).map(t => <span class="tag">{t}</span>)}
+      </div>
+    </div>
+  </section>
+  <div class="article-body">
+
+<p>过去一年，AI 排名表很多：模型榜、基准榜、跑分榜。它们回答的是“哪个模型更强”。</p>
+<p>企业真正要回答的是另一个问题：<strong>我的组织，凭什么把 AI 变成增长能力？</strong></p>
+<p>我们把 2026 年末的三组报告放在一起看：</p>
+<ul>
+<li>PwC 第 29 次全球 CEO 调查：4,454 位 CEO，覆盖 95 个国家和地区；</li>
+<li>WEF《2027 未来就业报告》：1,500 多家雇主，28 个行业、55 个经济体，代表超过 2,400 万员工，展望 2027–2032；</li>
+<li>McKinsey 六本 C-suite 年度汇编：CEO、CHRO、CFO、CTO/CIO、COO、CMO 六个视角。</li>
+</ul>
+<p>据此做了一份“年度观察榜”。它不是官方排名，而是按三个标准排出的行动顺序：<strong>证据密度</strong>（多少份报告独立指向它）、<strong>跨角色共识</strong>（是否同时出现在多个 C-suite 议程里）、<strong>紧迫性</strong>（现状与需求之间的缺口）。</p>
+<h2 id="2027-年度-ai-竞争力榜单">2027 年度 AI 竞争力榜单</h2>
+<table>
+<thead>
+<tr>
+<th>排名</th>
+<th>能力</th>
+<th>报告里的证据</th>
+<th>2027 动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>AI 素养</strong></td>
+<td>WEF 把 AI literacy 列为 2027 年核心技能第 1；82% 的雇主预计到 2032 年其使用会增加</td>
+<td>把 AI 素养做成全员基线，不是只给技术团队</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>分析与判断</strong></td>
+<td>WEF 2027 核心技能前十中有七项是非技术能力，分析思维在列</td>
+<td>训练“问对问题、判断答案”，不是只训练工具操作</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>韧性与适应力</strong></td>
+<td>WEF 将 resilience、flexibility 列入核心技能；40% 的核心技能五年内将变化</td>
+<td>把岗位拆成“能力块”，允许人随任务重组</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>领导力与情境判断</strong></td>
+<td>McKinsey CHRO/CEO 汇编：AI 不能设定抱负、做艰难取舍、建立信任、让人负责</td>
+<td>领导者从“下命令”转向“给上下文、做判断”</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>战略重构与资本重配</strong></td>
+<td>PwC：超过 40% 的 CEO 表示公司近五年已进入新行业；McKinsey CFO 汇编：超过 60% 行业的“洗牌率”加速，中位数提高 11%</td>
+<td>把 AI 投资和业务组合调整放在同一张资本表上</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>数据与技术架构</strong></td>
+<td>McKinsey CTO 汇编的“AI 转型宣言”把数据、技术、运营模式列为核心能力；McKinsey 指出 94% 的企业尚未从 AI 创造显著价值</td>
+<td>先修数据与架构，再规模化智能体</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>流程与运营重构</strong></td>
+<td>McKinsey COO 汇编：地缘波动与 agentic AI 正在改写供应链、采购和资本项目</td>
+<td>重画流程，而不是把旧流程自动化</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>客户洞察与个性化</strong></td>
+<td>McKinsey CMO 汇编提出五个支柱：洞察、创意、个性化、agentic commerce、编排；约七分之一的企业过去五年跑赢市场</td>
+<td>从“做 campaign”转向“持续增长系统”</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>信任与网络韧性</strong></td>
+<td>PwC：31% 的 CEO 认为公司未来一年面临高或极高的网络风险暴露（去年 24%）；66% 的 CEO 过去一年至少在一个业务领域遇到利益相关方信任问题</td>
+<td>把信任、网络安全、AI 治理放进同一张风险表</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>学习与再训练</strong></td>
+<td>WEF：到 2032 年，每 100 名员工中约 64 人需要培训；其中 31 人可在岗提升、19 人需转岗再训练、14 人可能得不到培训</td>
+<td>把“培训预算”改成“能力迁移预算”，看转岗成功率</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>说明：这张榜单不是“企业排名”，也不是“模型排名”。它是组织在2027年最该补的十项能力。不同行业的权重会不同；榜单上的顺序是跨行业平均，不是每家公司的答案。</p>
+</blockquote>
+<h2 id="六个-c-suite视角看到的其实是同一件事">六个 C-suite视角，看到的其实是同一件事</h2>
+<p><strong>CEO：AI 不是技术项目，是增长项目。</strong> PwC 调查里，30% 的 CEO 说 AI 带来了收入增加，26% 说成本下降，但 56% 说两者都没有；只有 12% 同时看到收入和成本改善。McKinsey 的观察更直接：94% 的企业还没有从 AI 创造出显著价值。问题不在模型，而在“怎么把技术变成组织能力”。</p>
+<p><strong>CHRO：最稀缺的不是会写提示词的人，是能判断、能带队、能学习的人。</strong> WEF 说 40% 的核心技能五年内会变；McKinsey 说 AI 仍然做不了领导力里最硬的部分：设定抱负、做取舍、建信任、让人负责。CHRO 的 2027 议程，应该是“AI 素养 + 领导力 + 转岗路径”，不是买更多课程。</p>
+<p><strong>CFO：竞争优势的保质期在缩短。</strong> McKinsey CFO 汇编用“洗牌率”衡量行业龙头与落后者位置变化的速度：超过 60% 的行业在加速，中位数提高 11%。这意味着资本配置不能只看当期回报，还要看“能力是否在贬值”。AI 预算要和业务组合、退出机制一起审。</p>
+<p><strong>CTO：先修地基，再谈智能体。</strong> McKinsey CTO 汇编把战略路线图、人才、运营模式、技术、数据、规模化采用列为六项能力，并给出“12 个主题”。如果数据不通、架构不改、责任不清，agent 只会把旧问题跑得更快。</p>
+<p><strong>COO：运营的优势来自重画流程。</strong> McKinsey COO 汇编把地缘政治波动、供应链重构、agentic AI 放在同一张运营桌上。对 COO 来说，AI 的价值不是“少几个人”，而是“在波动里更快重排资源”。</p>
+<p><strong>CMO：增长从项目变成系统。</strong> McKinsey CMO 汇编把未来营销拆成五个支柱：洞察、创意、个性化、agentic commerce、编排；并指出过去五年只有约七分之一的企业跑赢市场。CMO 的挑战不是多做内容，而是让内容、数据、渠道和销售动作连成持续增长的回路。</p>
+<h2 id="一个反差ai-能力在涨利润影响没同步涨">一个反差：AI 能力在涨，利润影响没同步涨</h2>
+<p>WEF 预测，到 2032 年，五大趋势会创造约 2.17 亿个岗位、替代约 1.28 亿个岗位，净增约 8,900 万个岗位；其中 AI 自身是最大的岗位创造者和替代者，净影响约 +40 万个岗位。数字很大，但净增量很小——真正的变化是<strong>结构</strong>，不是总量。</p>
+<p>这与 PwC 的发现一致：AI 投资在增加，但超过一半的 CEO 还没看到财务回报。企业缺的不是工具，而是把工具变成人的能力。</p>
+<h2 id="结论not-to-compete-with-ai-but-to-compete-with-ai">结论：Not to compete with AI. But to compete, with AI.</h2>
+<p>这份榜单的结论只有一句：</p>
+<p><strong>组织及个人真正的竞争力，不来自 AI 本身，来自人类智能与人工智能的协同增长。每一天，我们都在验证这句话。</strong></p>
+<p>2027 年，值得关注的不是“哪个模型第一”，而是“我的组织先把哪几项能力补上”。榜单会变，顺序会变；但“人机协同”的方向不会变。</p>
+<hr />
+<h2 id="参考文献">参考文献</h2>
+<ol type="1">
+<li>PwC, <em>PwC's 29th Global CEO Survey: Leading through uncertainty in the age of AI</em>（2026；4,454 位 CEO，95 个国家和地区）。</li>
+<li>World Economic Forum, <em>Future of Jobs Report 2027</em>（2026 年 12 月；1,500 多家雇主，28 个行业，55 个经济体，代表超过 2,400 万员工；展望 2027–2032）。</li>
+<li>McKinsey &amp; Company, C-suite compendiums（2026 年 12 月）：<em>For CEOs</em>、<em>For CHROs</em>、<em>For CFOs</em>、<em>For CTOs and CIOs</em>、<em>For COOs</em>、<em>For CMOs</em>。文中“94% 尚未创造显著价值”“洗牌率加速”“12 个主题”“五个支柱”“约七分之一跑赢市场”等均出自该组汇编。</li>
+</ol>
+
+  </div>
+</Article>
