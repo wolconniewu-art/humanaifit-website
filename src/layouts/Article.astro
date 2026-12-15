@@ -20,6 +20,38 @@ const zhPath = path.replace(/^\/en(?=\/|$)/, '') || '/';
 const enPath = path.startsWith('/en/') ? path : `/en${path}`;
 const zhExists = !!slug && fs.existsSync(`src/pages/blog/${slug}.astro`);
 const enExists = !!slug && fs.existsSync(`src/pages/en/blog/${slug}.astro`);
+
+// Build a lightweight related-reading list from sibling article frontmatter.
+// Shared tags create blog-to-blog internal links without manual curation.
+const decodeEnt = (v) => v
+  .replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'")
+  .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ');
+const dir = isCn ? 'src/pages/blog' : 'src/pages/en/blog';
+type RelatedItem = { slug: string; title: string; date: string; tags: string[]; score: number };
+let related: RelatedItem[] = [];
+try {
+  const entries: RelatedItem[] = fs.readdirSync(dir)
+    .filter((f) => f.endsWith('.astro') && f !== `${slug}.astro`)
+    .map((f) => {
+      const src = fs.readFileSync(`${dir}/${f}`, 'utf8');
+      const tm = src.match(/title="([^"]*)"/);
+      const dm = src.match(/const articleDate\s*=\s*['"]([^'"]+)['"]/);
+      const gm = src.match(/const tags\s*=\s*\[([\s\S]*?)\]/);
+      const tg = gm ? Array.from(gm[1].matchAll(/['"]([^'"]+)['"]/g)).map((m) => m[1]) : [];
+      return {
+        slug: f.replace(/\.astro$/, ''),
+        title: tm ? decodeEnt(tm[1]) : f.replace(/\.astro$/, ''),
+        date: dm ? dm[1] : '',
+        tags: tg,
+        score: 0,
+      };
+    });
+  const myTags = new Set(tags);
+  related = entries
+    .map((e) => ({ ...e, score: e.tags.filter((t) => myTags.has(t)).length }))
+    .sort((a, b) => b.score - a.score || (b.date > a.date ? 1 : -1))
+    .slice(0, 3);
+} catch {}
 ---
 
 <!DOCTYPE html>
@@ -46,6 +78,15 @@ const enExists = !!slug && fs.existsSync(`src/pages/en/blog/${slug}.astro`);
   {tags.map(t => <meta property="article:tag" content={t} />)}
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: isCn ? '首页' : 'Home', item: `${SITE}${isCn ? '/' : '/en/'}` },
+      { '@type': 'ListItem', position: 2, name: isCn ? '博客' : 'Insights', item: `${SITE}${isCn ? '/blog/' : '/en/blog/'}` },
+      { '@type': 'ListItem', position: 3, name: title, item: `${SITE}${path}` }
+    ]
+  })} />
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: title,
     description: description,
@@ -58,6 +99,51 @@ const enExists = !!slug && fs.existsSync(`src/pages/en/blog/${slug}.astro`);
     image: 'https://www.humanaifit.com/og-default.jpg'
   })} />
   <style>
+    .related-reading {
+      border-top: 1px solid var(--color-border);
+      padding: 8px 0 64px;
+    }
+    .related-reading .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 var(--content-padding);
+    }
+    .related-reading h2 {
+      font-size: 1.15rem;
+      margin: 32px 0 16px;
+      color: var(--color-primary);
+    }
+    .related-reading ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+    .related-reading li a {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      padding: 12px 14px;
+      border: 1px solid var(--color-border);
+      border-radius: 8px;
+      text-decoration: none;
+      color: var(--color-text);
+      font-size: 14px;
+      line-height: 1.6;
+      transition: border-color .15s, background .15s;
+    }
+    .related-reading li a:hover {
+      border-color: var(--color-accent);
+      background: rgba(201,169,110,0.06);
+    }
+    .related-reading .related-title { flex: 1; }
+    .related-reading time {
+      flex-shrink: 0;
+      font-size: 12px;
+      color: var(--color-text-muted);
+    }
     /* 阅读进度条 */
     #readProgress {
       position: fixed; top: 0; left: 0; height: 3px; width: 0%;
@@ -377,6 +463,23 @@ const enExists = !!slug && fs.existsSync(`src/pages/en/blog/${slug}.astro`);
 
   <main style="padding-top:0;">
     <slot />
+    {related.length > 0 && (
+      <section class="related-reading" aria-labelledby="related-heading">
+        <div class="container">
+          <h2 id="related-heading">{isCn ? '相关阅读' : 'Related reading'}</h2>
+          <ul>
+            {related.map((r) => (
+              <li>
+                <a href={(isCn ? '/blog/' : '/en/blog/') + r.slug + '/'}>
+                  <span class="related-title">{r.title}</span>
+                  {r.date && <time datetime={r.date}>{r.date}</time>}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )}
   </main>
 
   <!-- Footer (与 Base.astro 一致：logo + 页面导航 + 订阅 + 回到顶部) -->
