@@ -1,0 +1,101 @@
+---
+import Base from '../layouts/Base.astro';
+
+const videos = [
+  {
+    id: 'v1',
+    no: '01',
+    title: '教授致辞 & 分享',
+    desc: '赵贞和教授致辞，随后龚业民教授围绕 AI 经济学、科学突破与奇点叙事，以及 AI Agent 推动的组织变革展开分享。',
+    src: '/videos/xinshu-fabuhui/v1/index.m3u8',
+  },
+  {
+    id: 'v2',
+    no: '02',
+    title: '三作者分享 · 一',
+    desc: '三位作者从书末“六个未回答的问题”谈起，解释“三用原则”（用得上、用得起、用得好）与四态六维框架，并提炼 AI 时代企业需要建设的三项能力：宗旨与战略判断力、技术部署判断力、组织重塑能力。',
+    src: '/videos/xinshu-fabuhui/v2/index.m3u8',
+  },
+  {
+    id: 'v3',
+    no: '03',
+    title: '三作者分享 · 二',
+    desc: '三位作者继续讨论人与 AI 如何真正契合：从蚂蚁金服的组织换血经验，到阿里“液态组织”的早期实践，再到华勤四态并存的探索，以及 AI 在企业这一“介质”中流动所受到的现实约束。',
+    src: '/videos/xinshu-fabuhui/v3/index.m3u8',
+  },
+  {
+    id: 'v4',
+    no: '04',
+    title: '作者 & 读者互动',
+    desc: '现场读者围绕“道法术器”、组织文化土壤以及后续写作计划提问，三位作者逐一回应。',
+    src: '/videos/xinshu-fabuhui/v4/index.m3u8',
+  },
+];
+---
+
+<Base
+  title="《人机契合》新书发布会回放"
+  description="《人机契合：AI时代价值创造的四态六维模型》新书发布会视频回放：教授致辞与分享、三位作者分享、作者与读者互动。"
+  lang="zh-CN"
+  path="/xinshu-fabuhui/"
+>
+  <section class="section" style="padding-top:100px;">
+    <div class="container" style="max-width:960px;">
+      <p class="section-label">新书发布会 · 视频回放</p>
+      <h1 style="margin:0.4em 0 0.5em;">《人机契合》新书发布会</h1>
+      <p style="color:var(--color-text-secondary);margin:0;">
+        《人机契合：AI时代价值创造的四态六维模型》新书发布会于 2026 年 12 月 18 日举行。下列四段视频按当天议程顺序排列。
+      </p>
+
+      <figure style="margin:var(--spacing-xl) 0 0;border-radius:12px;overflow:hidden;border:1px solid var(--color-border);">
+        <img src="/images/xinshu-fabuhui/cover.jpg" alt="《人机契合》新书发布会现场" width="1600" height="1066" style="width:100%;height:auto;display:block;" />
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;">
+    <div class="container" style="max-width:960px;">
+      {videos.map((v) => (
+        <article id={`video-${v.id}`} style="margin-bottom:var(--spacing-3xl);">
+          <div style="display:flex;align-items:baseline;gap:12px;margin-bottom:8px;">
+            <span style="font-family:Georgia,serif;font-size:13px;letter-spacing:0.08em;color:var(--color-accent);font-weight:700;">{v.no}</span>
+            <h2 style="margin:0;font-size:1.35rem;">{v.title}</h2>
+          </div>
+          <p style="color:var(--color-text-secondary);margin:0 0 var(--spacing-md);line-height:1.8;">{v.desc}</p>
+          <video
+            id={v.id}
+            controls
+            playsinline
+            preload="metadata"
+            poster="/images/xinshu-fabuhui/cover.jpg"
+            data-hls={v.src}
+            style="width:100%;aspect-ratio:16/9;background:#0F2B46;border-radius:10px;display:block;"
+          ></video>
+        </article>
+      ))}
+      <p style="color:var(--color-text-muted);font-size:13px;line-height:1.8;">
+        视频较大，请确保网络畅通；如在播放中遇到卡顿，可稍等缓冲或刷新页面。
+      </p>
+    </div>
+  </section>
+
+  <script is:inline src="/images/xinshu-fabuhui/hls.light.min.js"></script>
+  <script is:inline>
+    (function () {
+      var videos = document.querySelectorAll('video[data-hls]');
+      for (var i = 0; i < videos.length; i++) {
+        (function (video) {
+          var src = video.getAttribute('data-hls');
+          if (!src) return;
+          if (window.Hls && window.Hls.isSupported()) {
+            var hls = new window.Hls({ maxBufferLength: 40 });
+            hls.loadSource(src);
+            hls.attachMedia(video);
+          } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+            video.src = src;
+          }
+        })(videos[i]);
+      }
+    })();
+  </script>
+</Base>
