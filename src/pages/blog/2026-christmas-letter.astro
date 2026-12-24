@@ -1,0 +1,63 @@
+---
+import Article from '../../layouts/Article.astro';
+const tags = ["信件", "人机契合"];
+const articleDate = '2026-12-24';
+---
+
+<Article
+  title="2026 圣诞与 2027 新年问候"
+  description="2026 年即将过去。这一年，我们把对人机契合的思考，一步步变成了可以被看见、被使用、被验证的东西。"
+  date={articleDate}
+  tags={tags}
+  lang="zh"
+>
+  <section class="article-hero">
+    <div class="container" style="max-width:720px;">
+      <a href="/blog/" class="article-back">← 返回博客</a>
+      <p class="section-label" style="color:var(--color-accent);">信件 · 2026 年 12 月</p>
+      <h1 style="font-size:min(1.35rem,calc((100vw - 2.4rem)/15));line-height:1.3;white-space:nowrap;overflow:visible;text-overflow:clip;">2026 圣诞与 2027 新年问候</h1>
+      <div class="article-meta">
+        <span>2026-12-24</span>
+        {tags.filter(Boolean).map(t => <span class="tag">{t}</span>)}
+      </div>
+    </div>
+  </section>
+  <div class="article-body">
+
+<p style="color:#C9A96E;font-size:14px;letter-spacing:0.08em;margin-bottom:28px;">2026 年 12 月</p>
+
+<p style="font-size:19px;font-weight:700;color:#0F2B46;margin-bottom:20px;">亲爱的伙伴们：</p>
+
+<div class="letter-video" style="margin:34px auto 42px;text-align:center;">
+  <p style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#8F6F32;font-weight:700;margin-bottom:10px;">视频信 · 4 分钟</p>
+  <video controls playsinline preload="metadata" poster="/videos/2026-christmas-new-year/cover.png" width="544" height="960" style="width:100%;max-width:340px;aspect-ratio:9/16;background:#0F2B46;border-radius:12px;display:block;margin:0 auto;box-shadow:0 12px 34px rgba(15,43,70,.18);">
+    <source src="/videos/2026-christmas-new-year/letter-zh.mp4" type="video/mp4" />
+  </video>
+  <p style="font-size:13px;color:#8B7355;margin-top:10px;">2026 圣诞与 2027 新年问候</p>
+</div>
+
+<p>2026 年即将过去。这一年，我们把对人机契合的思考，一步步变成了可以被看见、被使用、被验证的东西。</p>
+
+<p>我们用“人 + AI”混合团队的方式，从零搭建了中英双语网站 www.humanAIfit.com。它既是研究与实践的窗口，也是我们的工作台：持续发布中英双语文章，提供 AI 素养诊断工具，并清晰呈现我们的服务项目。</p>
+
+<p>目前，我们提供的服务包括：面向组织的人机协同咨询（AI 成熟度评估、工作流重构、团队赋能与持续陪跑）、CBAM 碳合规、全球化战略，以及面向个人的 AI 素养诊断与学习方案。</p>
+
+<p>今年，我参与合著的一篇文章发表在 Edward Elgar 出版的《A Modern Guide to Industrial Economics》，主题为中国新能源汽车产业政策与生态协同；与人合著的中文书《人机契合：AI时代价值创造的四态六维模型》也已与读者见面了，英文版正在筹备中。</p>
+
+<p>12 月 18 日的新书发布会上，三位作者一起把《人机契合》书里的思考分享给读者。书中不变的是“三用原则”：用得上、用得起、用得好——场景是否匹配，成本是否可承受，组织与人能否承接。变化的是每家企业所处的阶段与切入点：我们用四态（工具态、伙伴态、器官态、土壤态）判断企业当下状态，用六维（价值锚定、优势沉淀、数据流通、智能插拔、角色重构、文化适应）设计能力建设。真正拉开差距的是组织力。而组织力的根，在人心。错过了新书发布会的朋友请访问我们的网站 （<a href="https://www.humanaifit.com/">https://www.humanaifit.com/</a>）观看视频回放。</p>
+
+<p>基于《人机契合》一书，我们尤其希望服务制造型企业落地 AI。我们先从企业 AI 现状诊断与阶段定位出发，随后围绕研发、工艺、质量、设备维护与供应链等场景，选择真正能创造价值的切入点，按“最小闭环—单点验证—复制推广”的节奏推进。我们不卖软件，也不套用模板；我们帮助企业把已有的 AI 投资，转化为可衡量的效率、质量与组织能力。用书里的话说：把工作交给 AI，把能力留给组织。</p>
+
+<p>我们越来越确信：组织及个人真正的竞争力，不来自 AI 本身，来自人类智能与人工智能的协同增长。每一天，我们都在验证这句话。</p>
+
+<p style="text-align:center;color:#8F6F32;font-size:15px;margin:28px 0;">Not to compete with AI. But to compete, with AI. （不是与AI竞争，而是与AI一起竞争。）</p>
+
+<p>愿 2027 年，我们一起把 AI 变成人的延伸，而不是替代；把技术变成组织的学习能力，而不是新的焦虑。</p>
+
+<p style="font-weight:700;font-size:19px;color:#0F2B46;margin-bottom:6px;">祝大家圣诞快乐，新年进步！</p>
+
+<p style="font-weight:700;font-size:19px;color:#0F2B46;margin-bottom:4px;">Connie Wu</p>
+<p style="color:#8F6F32;font-size:14px;">人机协同架构师  ·  humanAIfit 创始人</p>
+
+  </div>
+</Article>
