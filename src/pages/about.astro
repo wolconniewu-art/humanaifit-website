@@ -109,9 +109,41 @@ import Base from '../layouts/Base.astro';
 
   <section class="section" style="padding-top:0;">
     <div class="container">
+  <!-- 新书发布会回放 -->
+  <div style="margin:var(--spacing-xl) 0 var(--spacing-2xl);">
+    <p style="font-size:12px;color:#8b7355;font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-bottom:var(--spacing-md);">新书发布会 · 视频回放</p>
+    <a href="/xinshu-fabuhui/" class="about-replay">
+      <div class="about-replay-media">
+        <img src="/images/xinshu-fabuhui/cover.jpg" alt="《人机契合》新书发布会现场" loading="lazy" />
+        <span class="about-replay-play" aria-hidden="true">▶</span>
+      </div>
+      <div class="about-replay-body">
+        <h2 style="font-size:1.3rem;color:var(--color-primary);margin:0 0 10px;">《人机契合》新书发布会回放</h2>
+        <p style="font-size:14.5px;color:var(--color-text-secondary);line-height:1.8;margin:0 0 14px;">
+          2026 年 12 月 18 日发布会现场：教授致辞与分享、三位作者分享、作者与读者互动，四段视频完整上线。
+        </p>
+        <span class="about-replay-cta">观看回放 →</span>
+      </div>
+    </a>
+  </div>
+
   <!-- 学术发表 Academic Publications -->
   <div style="margin:var(--spacing-xl) 0;">
     <p style="font-size:12px;color:#8b7355;font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-bottom:var(--spacing-md);">学术发表</p>
+
+    <!-- 专著 -->
+    <p style="font-size:13px;font-weight:600;color:var(--color-primary);margin:0 0 var(--spacing-sm);">专著 · Books</p>
+
+    <div class="pub-item">
+      <div class="pub-imgs pub-imgs-single">
+        <figure class="pub-fig"><img src="/images/publications/human-ai-fit-cover.jpg" alt="《人机契合：AI时代价值创造的四态六维模型》书封面" loading="lazy" /><figcaption>书封面</figcaption></figure>
+      </div>
+      <div class="pub-meta">
+        <p class="pub-title">《人机契合：AI时代价值创造的四态六维模型》</p>
+        <p class="pub-authors">王旭丹、陈剑文、<strong>吴传娟</strong></p>
+        <p class="pub-source">机械工业出版社，2026 年。</p>
+      </div>
+    </div>
 
     <!-- 书籍章节 -->
     <p style="font-size:13px;font-weight:600;color:var(--color-primary);margin:0 0 var(--spacing-sm);">书籍章节 · Book Chapters</p>
@@ -283,6 +315,34 @@ import Base from '../layouts/Base.astro';
   .pub-authors { font-size: 13px; color: var(--color-text-secondary); margin: 0 0 6px; line-height: 1.7; }
   .pub-authors strong { color: var(--color-primary); }
   .pub-source { font-size: 12.5px; color: var(--color-text-muted); margin: 0; line-height: 1.7; font-style: italic; }
+
+  /* 关于页 · 新书发布会回放卡 */
+  .about-replay {
+    display: grid; grid-template-columns: 220px 1fr; align-items: center; gap: 0;
+    text-decoration: none; color: inherit; background: #fff;
+    border: 1px solid var(--color-border); border-radius: 16px; overflow: hidden;
+    box-shadow: 0 6px 18px rgba(15,43,70,0.10);
+    transition: transform .25s, box-shadow .25s;
+  }
+  .about-replay:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(15,43,70,0.18); }
+  .about-replay-media { position: relative; background: #0F2B46; align-self: stretch; }
+  .about-replay-media img { width: 100%; height: 100%; min-height: 170px; object-fit: cover; display: block; }
+  .about-replay-play {
+    position: absolute; inset: 0; margin: auto; width: 48px; height: 48px;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(255,255,255,0.92); color: var(--color-primary); border-radius: 50%;
+    font-size: 17px; padding-left: 2px; box-shadow: 0 6px 18px rgba(15,43,70,0.3);
+  }
+  .about-replay-body { padding: var(--spacing-lg); }
+  .about-replay-cta {
+    display: inline-block; font-size: 13.5px; font-weight: 600; color: #fff;
+    background: var(--color-accent); padding: 9px 18px; border-radius: 8px;
+  }
+  .about-replay:hover .about-replay-cta { background: var(--color-accent-dark); }
+  @media (max-width: 640px) {
+    .about-replay { grid-template-columns: 1fr; }
+    .about-replay-media img { min-height: 150px; max-height: 220px; }
+  }
   @media (max-width: 768px) {
     .pub-imgs, .pub-imgs-books { grid-template-columns: 1fr; max-width: 100%; }
     .pub-imgs.pub-imgs-single { max-width: 100%; }
