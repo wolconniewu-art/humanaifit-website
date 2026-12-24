@@ -1,0 +1,105 @@
+---
+import Article from "../../../layouts/Article.astro";
+const tags = ["AI & Organization", "Human-AI Fit", "Frontier Tech"];
+const articleDate = '2026-12-24';
+---
+
+<Article
+  title="Many Tools, Little Human-AI Fit"
+  description="AI adoption is everywhere in 2026; value is not. Seven institutional reports, three breaking points, and the Four-State Six-Dimensional framework point to what enterprises must change in 2027."
+  date={articleDate}
+  tags={tags}
+  lang="en"
+>
+  <section class="article-hero">
+    <div class="container" style="max-width:720px;">
+      <a href="/en/blog/" class="article-back">← Back to Blog</a>
+      <p class="section-label" style="color:var(--color-accent);">Blog · 2026-12-24</p>
+      <h1 style="font-size:min(1.35rem,calc((100vw - 2.4rem)/31));line-height:1.3;white-space:nowrap;overflow:visible;text-overflow:clip;">Many Tools, Little Human-AI Fit</h1>
+      <div class="article-meta">
+        <span>2026-12-24</span>
+        {tags.filter(Boolean).map(t => <span class="tag">{t}</span>)}
+      </div>
+    </div>
+  </section>
+  <div class="article-body">
+
+<blockquote>
+<p>A 2026 year-end observation: AI adoption is everywhere; value is not</p>
+</blockquote>
+<p>In November 2026, I conducted a quality study at an auto parts company (the company asked not to be named). Review nodes are assigned automatically through Feishu, evidence is recorded in the system, and exceptions trigger to-dos. The quality head told me that the system reflects about 80% of reality; in day-to-day work, the responsibility split between system and people is roughly 3:7, with people carrying the 7; and over the past 12 months, there were still two or three missed judgments.</p>
+<p>This company is already relatively far ahead. Its problem is not “whether to use AI,” but “after AI gives a conclusion, who judges, who signs, who is responsible.”</p>
+<p>That scene is a microcosm of 2026: tools have entered the workflow; responsibility has not yet found a new place to land.</p>
+<h2 id="1-five-facts-about-2026">1. Five Facts About 2026</h2>
+<p>The first fact: adoption is no longer the gap. McKinsey’s 2026 survey finds that 89% of organizations use AI regularly in at least one function, and 44% have scaled it enterprise-wide. In EY’s survey of 21,500 employees, adoption reaches 95%, and 68% use AI daily. A year ago, managers still had to be persuaded to “give it a try”; now the question is “why has so much been tried without changing the organization?”</p>
+<p>The second fact: value remains scarce. In the same McKinsey survey, only 37% of organizations report a positive contribution from AI to earnings before interest and taxes (EBIT), and among high performers the share is only about 6%. In another survey covering 10,018 managers, 88% of organizations are experimenting with AI, while 81% report no meaningful bottom-line gain.</p>
+<p>The third fact: individuals move before organizations. Eighty percent of respondents say their productivity has increased, and 50% say AI has helped them make better decisions. Yet in EY’s survey, only 35% of employees have seen a process redesigned because of AI, while 63% believe their own workflow must be redone. Individuals are a little faster; the organization is not. That is the most common felt experience of 2026.</p>
+<p>The fourth fact: gains concentrate in a few. McKinsey finds that high performers are 3.3 times more likely than others to fundamentally redesign workflows. In the same set of surveys, 30% of engineers report that productivity fell after AI adoption. The tools are the same; the results diverge. The watershed is whether the work has actually been redone.</p>
+<p>The fifth fact: redesigning work and the organization is the hardest part. One line in McKinsey’s CEO Agenda collection puts it this way: AI transformation is about 80% business transformation and 20% technology transformation. For most companies, budgets and attention are exactly the reverse.</p>
+<h2 id="2-seven-institutions-said-the-same-thingand-left-two-disagreements">2. Seven Institutions Said the Same Thing—and Left Two Disagreements</h2>
+<p>Read together, the 2026 annual reports from McKinsey, Boston Consulting Group (BCG), the World Economic Forum (WEF), KPMG, Deloitte, EY, and Bain &amp; Company point to three areas of consensus.</p>
+<p>Adoption is not the gap; realization is. McKinsey’s 89% versus 37%, and EY’s 95% versus 35%, are saying the same thing.</p>
+<p>Redesigning work and the organization is the path. Deloitte lists “human-machine collaboration” as the first turning point. EY offers the 35% versus 63% gap. WEF says 59% of employers plan to redesign jobs. Bain observes that organizational pyramids are flattening and that individual contributors are beginning to direct AI agents. McKinsey’s 3.3× is the most robust multiple in this body of evidence.</p>
+<p>Human capability and trust are the constraint. In WEF’s research, 64 out of every 100 employees need training, up from 59 in 2025. AI literacy is named the top core skill for 2027, and seven of the top ten core skills are not technical. EY finds that employees who are confident about AI are eight times more likely to believe their organization is a high performer.</p>
+<p>There are also two disagreements that are easy to read as contradictions.</p>
+<p>BCG says that in the United States, 50% to 55% of jobs will be reshaped by AI in the next two to three years, and 10% to 15% may be eliminated within five years. WEF says that by 2032 the world will add 217 million jobs and displace 128 million, for a net gain of 89 million, of which AI alone contributes only about 400,000 net jobs. Different geographies, different time windows: the conclusions do not conflict. Most jobs will be reshaped; a minority will be eliminated.</p>
+<p>In KPMG’s survey of the TMT sector, 28% of CEOs expect to see a return on AI within six months. McKinsey views transformation returns in two-to-four-year waves. Short-term returns come from a minority of use cases, such as programming and part of customer service. Treating those as an organization-wide expectation guarantees early disappointment.</p>
+<p>My judgment is this: these reports name the problem correctly, but they stop at “pay attention to the organization.” They answer “why,” not which form a specific company should change tomorrow, or which signature step should be redesigned. The latter must come from the company’s own framework.</p>
+<h2 id="3-three-breaking-points">3. Three Breaking Points</h2>
+<p>After tools enter the enterprise, three points are where things actually get stuck.</p>
+<p>The first is the workflow. Only 35% of employees have seen a process redesigned, while 63% believe it must be redone. In McKinsey’s technology trends report, a single agent workflow consumes 5 to 30 times the tokens of a standard query, and 93% of respondents say AI budgets are already overrun. Stack new tools on old processes, and costs rise without a proportional rise in efficiency.</p>
+<p>The second is the role. BCG’s data show more reshaping than replacement. WEF says that by 2032, 79% of jobs will involve AI deployment, of which about 40% will be “human-supervised augmentation” and 38% more autonomous. Expectations for the same jobs have changed: the comparison used to be who could work faster; now it is who can define the problem, check AI’s output, and sign off on the result. Job descriptions, appraisals, and promotion criteria have not changed, so people can only work the old way.</p>
+<p>The third is trust and governance. In McKinsey’s survey, one in six organizations has no clear executive-level AI owner, and only 14% of respondents say leadership consistently champions AI. WEF says 53% of organizations observe skill erosion, while only 29% are mitigating it. On the shop floor, the questions become more concrete: if AI judges a part nonconforming, who has the authority to release it? If AI misses a defect, who is responsible? Deloitte’s question is: when an algorithm acts, who has decision rights, and when do humans intervene?</p>
+<p>All three breaking points point to one thing: the organization has not designed an interface for “people and AI working together.” Roles, processes, and signature rights are still designed for people working alone. The faster the tools, the more rework.</p>
+<h2 id="4-four-states-six-dimensions-making-fit-scorable">4. Four States, Six Dimensions: Making “Fit” Scorable</h2>
+<p>In <em>Human-AI Fit: The Four-State Six-Dimensional Model of Value Creation in the AI Era</em>, we divide a company’s use of AI into four states.</p>
+<p><strong>Tool State:</strong> without AI, things are less convenient, but the work still gets done. Individuals are a little faster; the organization has not changed.</p>
+<p><strong>Partner State:</strong> without AI, the work can still be completed, but it is slower, costlier, and less stable. Some processes already depend on AI, but people remain in charge.</p>
+<p><strong>Organ State:</strong> without AI, critical systems lose balance. AI enters core processes, and questions of governance and trust come to the surface.</p>
+<p><strong>Soil State:</strong> without AI, even the organization’s way of growing changes. AI becomes organizational capability, and compounding begins.</p>
+<p>The four states are not a ladder or a game of levels, and later is not automatically better. A traditional company that prioritizes safety and compliance and stays in Tool State may be well fitted. A cross-border company designed as AI-native from day one and already in Soil State may also be well fitted. The criterion is not “advanced or not” but “fitted or not.”</p>
+<p>The six dimensions are Value Anchoring, Advantage Sedimentation, Data Circulation, Intelligent Pluggability, Role Reconstruction, and Cultural Adaptation. Score each from 1 to 5, and look at both the total and the weakest line. The weakest line determines whether the organization can move from one state to the next: if Value Anchoring is unclear, strong Data Circulation only makes it faster; if Role Reconstruction is unchanged, stronger Intelligent Pluggability makes the front line more chaotic.</p>
+<p>Before that, there are three gates we call the “Three Uses”: usable, whether the use case truly fits; affordable, whether the cost equation works; and well-used, whether the organization and its people can absorb it. If the three gates are not passed, the Four-State Six-Dimensional scores mean nothing.</p>
+<p>In 2026, we also conducted a survey of 267 manufacturing employees. The data contain two findings worth noting. Authorization rises with experience (correlation coefficient 0.478). But “authorization moving upward” and “authorization moving backward” are two different mechanisms: upward movement relies on traceable operating records, accuracy that meets the standard, and long-term stability; retreat usually follows errors, accountability, or audits. Another counterintuitive result: people with greater domain expertise are more willing to delegate authority to AI (correlation coefficient 0.179), because they know when the system is reliable and have the ability to spot errors.</p>
+<p>These two results suggest that fit is not a matter of attitude but of design: build in traceability, explainability, and auditability, and people dare to delegate authority; make signature rights and responsibility clear, and people know when they must take it back.</p>
+<h2 id="5-manufacturing-not-more-models-but-redistributing-judgment">5. Manufacturing: Not More Models, but Redistributing Judgment</h2>
+<p>Return to the auto parts company from the opening.</p>
+<p>Its quality system is not backward. Project reviews run through a system; production transfer has formal nodes; supplier traceability relies on SAP plus MES; process quality is moving QPR onto Feishu and connecting it to MES data. The system can assign tasks, store evidence, and summarize automatically; Doubao can help with data analysis. But three areas still rely on people: visually distinguishing similar materials, such as 3 mm and 5 mm bolts; judging copper wire and solder pads that are both silver-white when the pad overlap rate is at least 60%; and signing every final report.</p>
+<p>Supplier quality shows the problem even more clearly. For about 30% of suppliers, the 8D reports are “unreadable” and must be checked one by one by supplier quality engineers. The best suppliers score 8 or 9 on systematization; the worst score 0. The company wants to introduce an AI pre-review template, but the precondition is that suppliers can first write a qualified report.</p>
+<p>In Four-State terms, this company is in Tool State and Partner State at the same time, with parts of the organization already touching the threshold of Organ State: AI is highly capable at generating evidence and issuing reports, but it has no place in bearing responsibility.</p>
+<p>For manufacturing in 2027, the breakthrough is not more models but a redistribution of judgment rights: which conclusions must be judged by people, which tasks can be delegated to “AI executes, human confirms,” and which can become fully autonomous; how each step is recorded, and how errors are traced back. IATF 16949, PPAP, 8D, and traceability codes—these apparently old-fashioned institutions—are precisely the infrastructure that makes AI conclusions traceable and auditable.</p>
+<p>Cost is shifting too. Bain says operating expenditure is moving from headcount to tokens; McKinsey says a single agent workflow consumes 5 to 30 times the tokens and 93% of respondents report budget overruns. For manufacturers, “affordable” is no longer a one-time judgment but a ledger to be reconciled every month.</p>
+<p>There is also an external variable. WEF lists “geoeconomic confrontation” as the top risk for 2026, selected by 18% of respondents. For export-oriented manufacturers, carbon data, compliance data, and supply-chain traceability will become high-value AI use cases. Note that the seven institutions’ annual reports do not directly discuss the Carbon Border Adjustment Mechanism (CBAM); connecting carbon data to AI workflows is a real need we see at client sites, not a conclusion of those reports.</p>
+<h2 id="6-five-moves-for-2027">6. Five Moves for 2027</h2>
+<p>Scaling value is not a matter of copying a few successful cases a thousand times. It requires three conditions to hold at once: scenarios can be costed, work can be redesigned, and responsibility can be assigned to specific roles and signers. Costing the scenario determines where resources go; redesigning the work determines whether efficiency enters the organization; assigning responsibility determines whether people dare to hand judgment to AI. The five moves for 2027 all revolve around these three conditions.</p>
+<p>First, set the value anchor. McKinsey’s review of 20 successful transformations found that two-thirds focused on no more than three business areas; on average, these companies raised three-year EBITDA by 20% and generated $3 of incremental value for every $1 invested. In 2027, do not start by asking “what else can we use AI for.” Start by asking “among these three areas, which problem has the greatest value?”</p>
+<p>Second, redesign one or two core workflows rather than adding a tool to every process. Pick one process and rewrite its steps, judgment points, signature rights, and exception handling. The goal is not “everyone a little faster” but “fewer steps, evidence-based judgment, traceable responsibility.” The 35% versus 63% gap can only be closed here.</p>
+<p>Third, make AI literacy an organizational capability. WEF says 64 out of every 100 people need training, and seven of the top ten core skills are not technical. That means a prompt course will not solve the problem. Literacy includes knowing what tasks AI is suited to, checking its output, knowing when not to hand a task over, and knowing whom to call when something goes wrong. EY’s data show that employees confident about AI are eight times more likely to believe their organization is a high performer. Confidence comes from training, and also from permission to try, to fail, and to say “I will not sign this conclusion.”</p>
+<p>Fourth, build a governance and cost ledger. Who owns AI (one in six organizations has no executive-level owner), who has decision rights, what must be signed by a human, where tokens are spent, and which tasks stop when the budget is exceeded. Without this ledger, AI budgets in 2027 will repeat the overruns of 2026.</p>
+<p>Fifth, run at two speeds. In KPMG’s TMT survey, 28% of CEOs expect a return within six months; McKinsey views organizational capability on a two-to-four-year horizon. Do both: use programming, customer service, and similar scenarios for short-term cash returns, and use workflow and role redesign to build long-term capability. Mistaking a pilot for a transformation is the most common misjudgment of 2026.</p>
+<h2 id="7-conclusion">7. Conclusion</h2>
+<p>Return once more to that auto parts factory. The system calculates faster and faster; the final signature is still human. This is not a sign that AI is weak. It is industry’s last line of defense for responsibility.</p>
+<p>In 2026, we proved that AI can be used. In 2027, what must be proved is whether the organization is worthy of it.</p>
+<p>Many tools have been used; Human-AI Fit remains rare. In 2027, the shortage is not people who can use AI. The shortage is organizations with Human-AI Fit.</p>
+<h2 id="references">References</h2>
+<ol type="1">
+<li>McKinsey &amp; Company. The State of AI in 2026: On the road to ROI. 2026-08. Sample n=1,719.</li>
+<li>McKinsey &amp; Company. The State of Organizations 2026. Sample n=10,018, 15 countries, 16 industries.</li>
+<li>McKinsey &amp; Company. 2027 CEO Agenda Compendium. 2026-12.</li>
+<li>McKinsey &amp; Company. TMT Compendium 2026. 2026-12.</li>
+<li>McKinsey &amp; Company. Advanced Industries Compendium 2026. 2026-12.</li>
+<li>McKinsey &amp; Company. Technology Trends Outlook 2026. 2026-09.</li>
+<li>McKinsey Global Institute. 2026 in Charts. 2026-12.</li>
+<li>World Economic Forum. Global Risks Report 2026. 2026-01.</li>
+<li>World Economic Forum. The Future of Jobs Report 2027. 2026.</li>
+<li>Deloitte. 2026 Global Human Capital Trends: From tensions to tipping points. 2026.</li>
+<li>EY. 2026 EY Work Reimagined Survey. Sample n=21,500, 19 industries, 70+ countries.</li>
+<li>EY-Parthenon. CEO Outlook 2026. 2026-10.</li>
+<li>KPMG. 2026 Global CEO Outlook. 12th edition, sample n=1,400.</li>
+<li>Boston Consulting Group. AI Will Reshape More Jobs Than It Replaces. 2026-04.</li>
+<li>Bain &amp; Company. Technology Report 2026. 2026.</li>
+<li>Human-AI Fit: The Four-State Six-Dimensional Model of Value Creation in the AI Era. 2026.</li>
+</ol>
+
+  </div>
+</Article>
