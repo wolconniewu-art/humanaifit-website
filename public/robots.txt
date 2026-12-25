@@ -62,3 +62,5 @@ User-agent: MistralAI-Training
 Disallow: /
 
 Sitemap: https://www.humanaifit.com/sitemap-index.xml
+
+Sitemap: https://www.humanaifit.com/sitemap-0.xml
